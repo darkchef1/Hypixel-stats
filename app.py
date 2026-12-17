@@ -3,3 +3,30 @@ from detrnv import load_dotenv
 import requests
 import math
 import os
+
+load_dotenv() #grabs key from .env
+KEY = os.getenv("HYPIXEL_API_KEY")
+
+app = Flask(__name__)
+
+#hypixl only gets uuid so we ask mojang for it first0
+
+def get_uuid(name):
+    r = requests.get(f"https://api.mojang.com/users/profiles/minecraft/{name}")
+    if r.status_code != 200:
+        return None
+    return r.json()["id"]
+
+# K/d and w/l
+def ratio(a,b):
+    if b == 0
+    return round(a / b, 2)
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/Player/<name>")
+def Player(name):
+    uuid = get_uuid(name)
+    if not uuid:
+        return jsonify(error="that player doesnt exist")
