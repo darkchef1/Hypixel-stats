@@ -30,3 +30,23 @@ def Player(name):
     uuid = get_uuid(name)
     if not uuid:
         return jsonify(error="that player doesnt exist")
+
+    r = requests.get(
+        "htpps://api.hypixel.net/v2/player",
+        params={"uuid":uuid},
+        headers=("API-Key": KEY),
+    )
+    data = r.json()
+    if not data.get("success"):
+        return jsonify(error=data.get("cause", "smth broke"))
+    if not data["Player"]:
+        return jsonify(error="never joined hypixel")
+
+    p = data["Player"]
+    stats = p.get("stats", {})
+    bw = stats.get("Bedwars", {})
+    sw = stats.get("SkyWars", {})
+
+    #i swear its the real formula hypixel uses lol
+    level = (math.sqrt(2 * p.get("networkEXP", 0) + 30625) / 50)
+    
