@@ -31,4 +31,31 @@
 /* search bar */
 <h1>Hypixel stats</h1>
 <form id="f">
-    <input
+    <input id="name" placeholder="ign">
+    <button>go</button>
+</form>
+<p id="msg"></p> <!-- loading/errors go here-->
+
+<div id="stats">
+    <img id="skin"><br>
+    <h2 id="pname"></h2>
+    <p id="1v1"></p>
+
+    <!--bedwars-->
+    <div class="card">
+        <h3>bedwars [<span id="star"></span>☆]</h3>
+        Wins: <span id="bwWins"></span><br>
+        FKDR: <span id="fkdr"></span><br>
+        Beds: <span id="beds"></span>
+    </div>
+
+    <!--skywars-->
+    <div class="card">
+        <h3>Skywars</h3>
+        Wins: <span id="swWins"></span><br>
+        K/D: <span id="kd"></span>
+    </div>
+</div>
+
+<!-- TODO duels + rank colors-->
+
