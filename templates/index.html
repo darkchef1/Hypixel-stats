@@ -57,5 +57,21 @@
     </div>
 </div>
 
-<!-- TODO duels + rank colors-->
+<script>
+     // runs when u press enter/go
+document.getElementById('f').onsubmit = function(e) {
+    e.preventDefault() //stopb page fdrom refreshing
+    var ign = document.getElementById("name").value.trim()
+    if (ign == "") return //nthng typed
 
+    document.getElementById("msg").innerText = "loadimg..."
+    document.getElementById("stats").style.display = "none"
+
+    //ask my flask derver
+    fetch("/player/" + encodeURIComponent(ign))
+        .then(r => r.json())
+        .then(data => {
+            
+        })
+}
+</script>
