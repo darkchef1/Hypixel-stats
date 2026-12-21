@@ -8,6 +8,6 @@
  > i also placed my .env folder containing my API key in .gitignore so u cant steal it lol
 
 ### TODO
-[ ] Add SkyBlock info2
-[ ] make the ui better cuz it boring
-[ ] maybe make it so u can spin the skin
+- [ ] add skyblock info
+- [ ] make the ui better cuz its boring
+- [ ] maybe make it so u can spin the skin
