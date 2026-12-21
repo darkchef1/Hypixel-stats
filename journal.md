@@ -7,4 +7,7 @@
 - Here you can see the first version of the website. i think its quite boring so ill add some more things. 
  > i also placed my .env folder containing my API key in .gitignore so u cant steal it lol
 
-
+### TODO
+[ ] Add SkyBlock info2
+[ ] make the ui better cuz it boring
+[ ] maybe make it so u can spin the skin
