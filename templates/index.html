@@ -1,77 +1,108 @@
 <!DOCTYPE html>
 <html>
-<head> 
+<head>
 <title>hypixel stats</title>
 <style>
-    body {
-        background: #1b1b1f;
-        color: white;
-        font-family: Arial;
-        text-align: center;
-    }
-    input { padding: 8px; font-size: 16px;}
-    button {padding: 8px 14px; font-size: 16px; cursor: pointer;}
-        
-    /* boxrs for each game */
-    .card {
-        display: inline-block;
-        background: #2a2a30;
-        padding: 15px 25px;
-        margin: 10px;
-        border-radius: 8px;
-        text-align: left;
-        vertical-align: top;
-    }
-    .card h3 { color: #ffaa00; margin-top: 0} /* hypixels gold*/
-    #stats { display: none; } /* hidden till someone searches*/
+  body {
+    background: #1b1b1f;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+  }
+  input { padding: 8px; font-size: 16px; }
+  button { padding: 8px 14px; font-size: 16px; cursor: pointer; }
+
+  /* the boxes for each game */
+  .card {
+    display: inline-block;
+    background: #2a2a30;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .card h3 { color: #ffaa00; margin-top: 0 } /* hypixel gold */
+  #stats { display: none; } /* hidden until someone searches */
 </style>
 </head>
 <body>
 
-/* search bar */
-<h1>Hypixel stats</h1>
+<h1>Hypixel Stats</h1>
+
+<!-- search bar -->
 <form id="f">
-    <input id="name" placeholder="ign">
-    <button>go</button>
+  <input id="name" placeholder="ign">
+  <button>go</button>
 </form>
-<p id="msg"></p> <!-- loading/errors go here-->
+<p id="msg"></p> <!--errors go here-->
 
 <div id="stats">
-    <img id="skin"><br>
-    <h2 id="pname"></h2>
-    <p id="1v1"></p>
+  <img id="skin"><br>
+  <h2 id="pname"></h2>
+  <p id="lvl"></p>
 
-    <!--bedwars-->
-    <div class="card">
-        <h3>bedwars [<span id="star"></span>☆]</h3>
-        Wins: <span id="bwWins"></span><br>
-        FKDR: <span id="fkdr"></span><br>
-        Beds: <span id="beds"></span>
-    </div>
+  <!-- bedwars -->
+  <div class="card">
+    <h3>Bedwars [<span id="star"></span>✫]</h3>
+    Wins: <span id="bwWins"></span><br>
+    FKDR: <span id="fkdr"></span><br>
+    Beds: <span id="beds"></span>
+  </div>
 
-    <!--skywars-->
-    <div class="card">
-        <h3>Skywars</h3>
-        Wins: <span id="swWins"></span><br>
-        K/D: <span id="kd"></span>
-    </div>
+  <!-- skywars -->
+  <div class="card">
+    <h3>Skywars</h3>
+    Wins: <span id="swWins"></span><br>
+    K/D: <span id="kd"></span>
+  </div>
 </div>
 
 <script>
-     // runs when u press enter/go
+// runs when you press enter
 document.getElementById('f').onsubmit = function(e) {
-    e.preventDefault() //stopb page fdrom refreshing
-    var ign = document.getElementById("name").value.trim()
-    if (ign == "") return //nthng typed
+  e.preventDefault() // stop the page from refreshing
+  var ign = document.getElementById("name").value.trim()
+  if (ign == "") return // nothing typed
 
-    document.getElementById("msg").innerText = "loadimg..."
-    document.getElementById("stats").style.display = "none"
+  document.getElementById("msg").innerText = "loading..."
+  document.getElementById("stats").style.display = "none"
 
-    //ask my flask derver
-    fetch("/player/" + encodeURIComponent(ign))
-        .then(r => r.json())
-        .then(data => {
-            
-        })
+  // ask my flask server
+  fetch("/player/" + encodeURIComponent(ign))
+    .then(r => r.json())
+    .then(data => {
+      //console.log(data)
+
+      // wrong name never joined bad key etc
+      if (data.error) {
+        document.getElementById("msg").innerText = data.error
+        return
+      }
+      document.getElementById("msg").innerText = ""
+
+      // skin + name + level
+      document.getElementById("skin").src = "https://mc-heads.net/body/" + data.uuid + "/150"
+      document.getElementById("pname").innerText = data.name
+      document.getElementById("lvl").innerText = "Level " + data.level
+
+      // bedwars
+      document.getElementById("star").innerText = data.bw_star
+      document.getElementById("bwWins").innerText = data.bw_wins
+      document.getElementById("fkdr").innerText = data.bw_fkdr
+      document.getElementById("beds").innerText = data.bw_beds
+
+      // skywars
+      document.getElementById("swWins").innerText = data.sw_wins
+      document.getElementById("kd").innerText = data.sw_kd
+
+      document.getElementById("stats").style.display = "block" // show it
+    })
+    .catch(err => {
+      // server is off or crashed
+      document.getElementById("msg").innerText = "error :("
+    })
 }
 </script>
+</body>
+</html>
